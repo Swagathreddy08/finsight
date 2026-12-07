@@ -77,8 +77,8 @@ export default function HomePage() {
         </article>
         <article>
           <span className="capability-number">03</span>
-          <h2>Ask in plain language</h2>
-          <p>Get answers based on your own authorized financial information.</p>
+          <h2>Plan with intention</h2>
+          <p>Set category budgets and spot repeated charges before they catch you by surprise.</p>
         </article>
       </section>
     </main>

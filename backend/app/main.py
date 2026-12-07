@@ -27,6 +27,17 @@ app.add_middleware(
 app.include_router(api_router, prefix=settings.api_v1_prefix)
 
 
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    if request.url.path.startswith(settings.api_v1_prefix):
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
+
 @app.get("/health", tags=["health"])
 def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
     try:
