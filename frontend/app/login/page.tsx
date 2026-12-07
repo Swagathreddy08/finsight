@@ -30,7 +30,7 @@ export default function LoginPage() {
         throw new Error(data.detail || "Sign-in failed");
       }
       storeAuthTokens(data);
-      router.push("/");
+      router.push("/dashboard");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Sign-in failed");
     } finally {

@@ -2,8 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FinSight",
-  description: "A clearer view of your finances",
+  title: {
+    default: "FinSight",
+    template: "%s | FinSight",
+  },
+  description: "Understand your spending, organize budgets, and keep an eye on recurring costs.",
+  applicationName: "FinSight",
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

@@ -6,7 +6,7 @@ export default function HomePage() {
           <span className="brand-mark" aria-hidden="true">F</span>
           <span>FinSight</span>
         </a>
-        <span className="status"><span /> Local workspace</span>
+        <span className="status"><span /> Private workspace</span>
       </nav>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -14,12 +14,12 @@ export default function HomePage() {
           <span className="eyebrow">Your money, clearly understood</span>
           <h1 id="hero-title">See the story behind every expense.</h1>
           <p>
-            FinSight will bring transactions, budgets, recurring costs, and
-            plain-language insights together in one calm workspace.
+            Bring transactions, budgets, and recurring costs together in one
+            calm, private workspace built for everyday decisions.
           </p>
           <div className="actions">
             <a className="primary-action" href="/dashboard">
-              View dashboard
+              Open dashboard
               <span aria-hidden="true">-&gt;</span>
             </a>
             <a className="secondary-action" href="/register">
@@ -37,7 +37,7 @@ export default function HomePage() {
         <div className="preview" aria-label="FinSight dashboard preview">
           <div className="preview-header">
             <div>
-              <span className="preview-label">Monthly overview</span>
+              <span className="preview-label">Illustrative monthly overview</span>
               <strong>$5,420.00</strong>
             </div>
             <span className="period">November</span>

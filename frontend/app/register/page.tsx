@@ -31,7 +31,7 @@ export default function RegisterPage() {
         throw new Error(data.detail || "Account creation failed");
       }
       storeAuthTokens(data);
-      router.push("/");
+      router.push("/dashboard");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Account creation failed");
     } finally {

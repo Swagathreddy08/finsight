@@ -11,6 +11,9 @@ from app.db import get_db
 app = FastAPI(
     title="FinSight API",
     version="0.1.0",
+    docs_url=None if settings.app_env.lower() == "production" else "/docs",
+    redoc_url=None if settings.app_env.lower() == "production" else "/redoc",
+    openapi_url=None if settings.app_env.lower() == "production" else "/openapi.json",
 )
 
 app.add_middleware(
