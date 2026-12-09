@@ -22,6 +22,8 @@ services:
   redis:
     image: redis:8-alpine
     restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
     command:
       [
         "redis-server",
@@ -33,7 +35,7 @@ services:
     volumes:
       - redis_data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" --no-auth-warning ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -50,6 +52,7 @@ services:
       FRONTEND_URL: https://${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
       SECURE_COOKIES: "true"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
     command: ["alembic", "upgrade", "head"]
     depends_on:
       postgres:
@@ -64,6 +67,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://finsight_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}@postgres:5432/finsight
       REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/0
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
       APP_ENV: production
       SECURE_COOKIES: "true"

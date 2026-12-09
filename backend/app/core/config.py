@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     db_pool_size: int = 10
     db_max_overflow: int = 20
     db_pool_timeout_seconds: int = 30
+    redis_password: str = ""
 
     @model_validator(mode="after")
     def validate_production_settings(self) -> "Settings":
@@ -37,6 +38,8 @@ class Settings(BaseSettings):
             raise ValueError("Production requires PostgreSQL")
         if not self.secure_cookies:
             raise ValueError("Production requires SECURE_COOKIES=true")
+        if len(self.redis_password) < 32:
+            raise ValueError("Production requires REDIS_PASSWORD with at least 32 characters")
 
         frontend = urlparse(self.frontend_url)
         if frontend.scheme != "https" or not frontend.netloc:

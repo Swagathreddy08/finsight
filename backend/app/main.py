@@ -7,6 +7,8 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.api.v1.router import api_router
 from app.db import get_db
+from redis import Redis
+from redis.exceptions import RedisError
 
 app = FastAPI(
     title="FinSight API",
@@ -60,3 +62,16 @@ def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
             detail="Database is unavailable",
         ) from error
     return {"status": "ok"}
+
+
+@app.get("/ready", tags=["health"])
+def readiness_check(db: Session = Depends(get_db)) -> dict[str, str]:
+    try:
+        db.execute(text("SELECT 1"))
+        Redis.from_url(settings.redis_url, socket_connect_timeout=2, socket_timeout=2).ping()
+    except (SQLAlchemyError, RedisError) as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Application dependencies are unavailable",
+        ) from error
+    return {"status": "ready"}

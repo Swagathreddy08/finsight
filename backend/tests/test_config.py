@@ -11,6 +11,7 @@ def _production_settings(**overrides: str) -> dict[str, str]:
         "frontend_url": "https://finsight.example",
         "jwt_secret_key": "s" * 64,
         "secure_cookies": "true",
+        "redis_password": "r" * 32,
     }
     values.update(overrides)
     return values
