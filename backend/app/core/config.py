@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     jwt_refresh_token_expire_days: int = 7
     secure_cookies: bool = False
     refresh_cookie_name: str = "finsight_refresh"
+    db_pool_size: int = 10
+    db_max_overflow: int = 20
+    db_pool_timeout_seconds: int = 30
 
     @model_validator(mode="after")
     def validate_production_settings(self) -> "Settings":
