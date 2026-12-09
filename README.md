@@ -178,7 +178,8 @@ On a Linux VM with Docker Compose installed:
    80 and 443 in the VM/network firewall.
 2. Copy `.env.production.example` to `.env.production`. Set `PUBLIC_DOMAIN` to
    the real domain and generate unique values for each password and
-   `JWT_SECRET_KEY` (for example, `openssl rand -hex 32`). Keep this file
+   `JWT_SECRET_KEY` (for example, `openssl rand -hex 32`). Use at least 32
+   characters for `REDIS_PASSWORD`. Keep this file
    private and outside version control.
 3. Start the stack:
 
