@@ -48,7 +48,7 @@ These deployment requirements still need real-environment verification:
 1. Set the public domain and DNS records, then validate Caddy certificate issuance and renewal.
 2. Deploy to a clean VM and verify migrations, runtime DB grants, and cross-user RLS isolation.
 3. Configure encrypted off-VM backups and perform a restore test.
-4. Add deployment monitoring/alerting and a CI/CD release pipeline.
+4. Add deployment monitoring/alerting and expand the CI workflow into a release pipeline.
 5. Decide whether the bundled PostgreSQL is acceptable or use a managed database.
 
 ## Verified locally
